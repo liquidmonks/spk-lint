@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/liquidmonks/spk-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/liquidmonks/spk-lint/actions/workflows/ci.yml)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-10b981)](./pyproject.toml)
-[![Python](https://img.shields.io/badge/python-3.9%2B-3776ab?logo=python&logoColor=white)](./pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?logo=python&logoColor=white)](./pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 **Zero-dependency static analyzer & security linter** for **Synology DSM 7 `.spk` packages**, unpacked package source trees, and **Package Center JSON feeds** (`packages-dsm7.json`) — built by **[Liquid Monks](https://liquidmonks.com)**.
