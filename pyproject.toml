@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spk-lint"
+version = "0.1.0"
+description = "Zero-dependency static analyzer & security linter for Synology DSM 7 .spk packages and Package Source feeds."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Liquid Monks", email = "dev@liquidmonks.com" }]
+keywords = ["synology", "dsm", "dsm7", "spk", "nas", "linter", "packaging", "security"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: System :: Archiving :: Packaging",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/liquidmonks/spk-lint"
+Repository = "https://github.com/liquidmonks/spk-lint"
+Issues = "https://github.com/liquidmonks/spk-lint/issues"
+
+[project.scripts]
+spk-lint = "spk_lint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["spk_lint*"]

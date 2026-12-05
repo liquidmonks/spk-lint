@@ -1,0 +1,36 @@
+name: "Synology DSM SPK Linter (spk-lint)"
+description: "Zero-dependency static analyzer and security linter for Synology DSM 7 .spk packages, unpacked package trees, and Package Source JSON feeds."
+author: "Liquid Monks"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  target:
+    description: "Path to a .spk file, unpacked package directory, or packages-dsm7.json feed"
+    required: true
+  mode:
+    description: "Inspection mode: auto, spk, dir, or feed"
+    required: false
+    default: "auto"
+  strict:
+    description: "Fail on warnings as well as errors ('true' or 'false')"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run spk-lint
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: |
+        ARGS=("--mode" "${INPUT_MODE}")
+        if [ "${INPUT_STRICT}" = "true" ]; then
+          ARGS+=("--strict")
+        fi
+        PYTHONPATH="${ACTION_DIR}" python3 -m spk_lint.cli "${ARGS[@]}" "${INPUT_TARGET}"
