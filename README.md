@@ -46,7 +46,7 @@ spk-lint --strict --format json ./dist/my-app.spk
 
 ```yaml
 - name: Lint Synology DSM 7 SPK
-  uses: liquidmonks/spk-lint@main
+  uses: liquidmonks/spk-lint@v0.1.0
   with:
     target: ./dist/my-app-x86_64.spk
     strict: "true"
